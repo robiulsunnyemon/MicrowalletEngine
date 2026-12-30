@@ -1,0 +1,85 @@
+name: Publish Docker Images to Docker Hub
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch: # Allows manual trigger of workflow
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: discovery-service
+            context: ./discovery-service
+            image: robiulsunyemon/discovery-service
+          - name: config-service
+            context: ./config-service
+            image: robiulsunyemon/config-service
+          - name: gateway-service
+            context: ./gateway-service
+            image: robiulsunyemon/gateway-service
+          - name: auth-service
+            context: ./auth-service
+            image: robiulsunyemon/auth-service
+          - name: profile-service
+            context: ./profile-service
+            image: robiulsunyemon/profile-service
+          - name: wallet-service
+            context: ./wallet-service
+            image: robiulsunyemon/wallet-service
+          - name: transaction-service
+            context: ./transaction-service
+            image: robiulsunyemon/transaction-service
+          - name: fraud-detection-service
+            context: ./fraud-detection-service
+            image: robiulsunyemon/fraud-detection-service
+          - name: notification-service
+            context: ./notification-service
+            image: robiulsunyemon/notification-service
+          - name: audit-service
+            context: ./audit-service
+            image: robiulsunyemon/audit-service
+          - name: kyc-verification
+            context: ./kyc-verification
+            image: robiulsunyemon/kyc-verification
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ matrix.image }}
+          tags: |
+            type=raw,value=latest,enable=true
+            type=sha,format=short,prefix=sha-
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.context }}/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
