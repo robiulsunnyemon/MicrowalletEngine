@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug or unexpected behavior in Micro-Wallet
+about: Report a bug or unexpected behavior in MicrowalletEngine
 title: "[BUG] "
 labels: bug
 assignees: ''

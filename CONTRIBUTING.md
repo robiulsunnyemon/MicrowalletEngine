@@ -1,6 +1,6 @@
-# Contributing to Micro-Wallet
+# Contributing to MicrowalletEngine
 
-Thank you for considering contributing to **Micro-Wallet**! This project is an open-source distributed digital wallet engine built with **Spring Boot** microservices, **FastAPI**, **RabbitMQ**, **PostgreSQL**, **MongoDB**, and **Redis**.
+Thank you for considering contributing to **MicrowalletEngine**! This project is an open-source distributed digital wallet engine built with **Spring Boot** microservices, **FastAPI**, **RabbitMQ**, **PostgreSQL**, **MongoDB**, and **Redis**.
 
 ---
 
@@ -14,8 +14,8 @@ Thank you for considering contributing to **Micro-Wallet**! This project is an o
 ### Local Setup
 1. **Fork** the repository on GitHub and **clone** your fork:
    ```bash
-   git clone https://github.com/<your-username>/micro-wallet.git
-   cd micro-wallet
+   git clone https://github.com/<your-username>/MicrowalletEngine.git
+   cd MicrowalletEngine
    ```
 2. **Create your `.env` file** from `.env.example`:
    ```bash
@@ -53,4 +53,4 @@ Thank you for considering contributing to **Micro-Wallet**! This project is an o
 - Observability (Prometheus / Grafana / OpenTelemetry)
 - Bug fixes and documentation improvements
 
-Thank you for helping improve Micro-Wallet!
+Thank you for helping improve MicrowalletEngine!
